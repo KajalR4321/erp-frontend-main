@@ -1,0 +1,367 @@
+:root {
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    --bg-main: #f8fafc;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+#dialog_Emp {
+    margin: auto;
+    padding: 2.5rem;
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: var(--shadow-lg);
+    width: 95%;
+    max-width: 550px;
+    overflow: hidden;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#dialog_Emp::backdrop {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+}
+
+#dialog_Emp header {
+    margin-bottom: 2rem;
+}
+
+#dialog_Emp header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    letter-spacing: -0.025em;
+}
+
+#dialog_Emp header hr {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+}
+
+#emp_add_form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+#emp_add_form .form_group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#emp_add_form .form_row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+#emp_add_form label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+#emp_add_form input,
+#emp_add_form select {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: #f1f5f9;
+    font-size: 0.95rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    color: var(--text-main);
+}
+
+#emp_add_form input:focus,
+#emp_add_form select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    background-color: #ffffff;
+}
+
+.form_actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.form_actions button {
+    padding: 0.75rem 1.75rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+#cancel_emp_btn {
+    background-color: #f1f5f9;
+    color: var(--text-muted);
+}
+
+#cancel_emp_btn:hover {
+    background-color: #e2e8f0;
+    color: var(--text-main);
+}
+
+#submit_emp_btn {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+#submit_emp_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px -3px rgba(79, 70, 229, 0.3);
+}
+
+/* Info Cards */
+.info_cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.info_cards>div {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid #6366f1;
+    transition: transform 0.2s ease;
+}
+
+.info_cards>div:hover {
+    transform: translateY(-4px);
+}
+
+.info_cards>.card2 {
+    border-left-color: #ef4444;
+}
+
+.info_cards>.card3 {
+    border-left-color: #10b981;
+}
+
+.info_cards h4 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.info_cards span {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    display: block;
+}
+
+/* Search Section */
+.search_section {
+    margin-bottom: 2rem;
+}
+
+#employeeSearch {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    background: white;
+    font-size: 1rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+#employeeSearch:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1), var(--shadow-md);
+}
+
+/* Employees List */
+#employees_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+.emp_card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+}
+
+.emp_card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: #e2e8f0;
+}
+
+.emp_card header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.emp_info_top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.emp_intials {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #e0e7ff;
+    color: #4f46e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.emp_name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.125rem;
+    letter-spacing: -0.01em;
+}
+
+.emp_role {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.emp_status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.emp_status.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.emp_status.inactive {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.emp_details {
+    flex-grow: 1;
+}
+
+.emp_details ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.emp_details li {
+    font-size: 0.9rem;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.emp_details li::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #cbd5e1;
+}
+
+.emp_card hr {
+    border: 0;
+    height: 1px;
+    background: #f1f5f9;
+    margin: 1.25rem 0;
+}
+
+.emp_actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.emp_actions button {
+    flex: 1;
+    padding: 0.625rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.edit_btn {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.edit_btn:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.remove_btn {
+    background: #fff1f2;
+    color: #e11d48;
+}
+
+.remove_btn:hover {
+    background: #ffe4e6;
+    color: #be123c;
+}
